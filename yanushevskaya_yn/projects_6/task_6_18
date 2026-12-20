@@ -1,0 +1,85 @@
+import psycopg2
+import pandas as pd
+
+try:
+    # Устанавливаем соединение
+    connection = psycopg2.connect(
+        host="localhost",
+        port="5432",
+        user="student",
+        password="student",
+        database="student_task"
+    )
+    print("✓ Подключение установлено")
+
+    query = """
+        SELECT
+            pr.name      AS product_name,
+            pr.category  AS category,
+            p.price      AS price
+        FROM prices p
+        JOIN products pr ON p.product_id = pr.id
+        ORDER BY pr.category, pr.name
+    """
+
+    df = pd.read_sql(query, connection)
+
+    print(df.head(10))
+    print(df.info())
+    print(f"\nВсего записей: {len(df)}")
+    print(f"Уникальных товаров: {df['product_name'].nunique()}")
+    print(f"Уникальных категорий: {df['category'].nunique()}")
+
+    # Описательная статистика
+    print("\n=== describe() ===")
+    print(df['price'].describe().round(2))
+
+    print('Среднее (mean)', df['price'].mean())
+    print('Медиана (median)', df['price'].median())
+    print('Ст. отклонение (std)', df['price'].std())
+    print('Минимум (min)', df['price'].min())
+    print('Максимум (max)', df['price'].max())
+
+    # Квартили и IQR
+    q1  = df['price'].quantile(0.25)
+    q2  = df['price'].quantile(0.50)
+    q3  = df['price'].quantile(0.75)
+    iqr = q3 - q1
+
+    print(f"\nQ1  (25%): {q1:.2f} руб.")
+    print(f"Q2  (50%): {q2:.2f} руб.")
+    print(f"Q3  (75%): {q3:.2f} руб.")
+    print(f"IQR (Q3-Q1): {iqr:.2f} руб.")
+
+    # Товары выше Q3
+    above_q3 = df[df['price'] > q3][['product_name', 'category', 'price']]
+    print(f"\n=== Товары с ценой выше Q3 ({q3:.2f} руб.) ===")
+    print(above_q3.sort_values('price', ascending=False).to_string(index=False))
+
+    # Группировка по категориям
+    by_category = df.groupby('category')['price'].agg(
+        count='count',
+        mean='mean',
+        median='median',
+        std='std'
+    ).round(2).sort_values('mean', ascending=False)
+
+    print("\n=== Статистика по категориям ===")
+    print(by_category.to_string())
+
+    # Топ-5 товаров по разбросу цен
+    spread = df.groupby('product_name')['price'].agg(
+        min_price='min',
+        max_price='max'
+    ).round(2)
+    spread['difference'] = spread['max_price'] - spread['min_price']
+
+    top5 = spread.sort_values('difference', ascending=False).head(5)
+    print("\n=== Топ-5 товаров с наибольшим разбросом цен ===")
+    print(top5.to_string())
+
+except Exception as error:
+    print(f"Ошибка при подключении: {error}")
+
+finally:
+    connection.close()
