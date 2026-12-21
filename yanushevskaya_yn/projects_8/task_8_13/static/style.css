@@ -1,0 +1,92 @@
+:root {
+    --background: #f2f5f8;
+    --panel: #ffffff;
+    --text: #203047;
+    --primary: #285d83;
+    --hover: #1c4565;
+    --border: #d7e0e8;
+    --error: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr auto;
+    font: 16px/1.5 Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+header {
+    grid-column: 1 / -1;
+    background: var(--primary);
+    color: white;
+    padding: 24px 32px;
+}
+
+header h1 { margin: 0; font-size: 28px; }
+header p { margin: 4px 0 0; opacity: .85; }
+
+aside {
+    padding: 24px 18px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+}
+
+aside h2 { font-size: 15px; margin: 14px 0 10px; }
+aside h2:first-child { margin-top: 0; }
+
+button {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    text-align: left;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover, button.active { background: var(--hover); }
+button.secondary {
+    color: var(--primary);
+    background: #e8eff5;
+    margin-top: 22px;
+}
+button.secondary:hover { background: #d6e4ef; }
+
+main { min-width: 0; padding: 32px; }
+#result {
+    background: var(--panel);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 200px;
+}
+#result h2 { margin-top: 0; font-size: 22px; }
+.metric { font-size: 40px; font-weight: bold; color: var(--primary); margin: 16px 0 0; overflow-wrap: anywhere; }
+.error { color: var(--error); }
+.chart { display: block; width: 100%; max-width: 900px; height: auto; }
+footer {
+    grid-column: 1 / -1;
+    padding: 14px 24px;
+    text-align: center;
+    color: #536779;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    font-size: 14px;
+}
+
+@media (max-width: 660px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; }
+    header, main { padding: 20px; }
+    aside { border-right: 0; border-bottom: 1px solid var(--border); }
+    #result { padding: 18px; }
+}

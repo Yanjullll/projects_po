@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка товара</title>
+    <style>
+        /* Общий стиль */
+        body { font-family: Arial, Helvetica, sans-serif; background: #f1f4f8; line-height: 1.5; }
+
+        /* Базовая карточка
+           и оформление товара */
+        .card { max-width: 320px; margin: 40px auto; border: 1px solid #ced8e2; padding: 20px 24px 24px 24px; border-radius: 8px; }
+        .card.product { background: #ffffff; }
+        h1, h2, h3 { color: #1d415b; margin: 0 0 12px; }
+        .description { color: #536575; }
+        .price { font-size: 24px; font-weight: bold; color: #194f65; }
+        .btn.btn-primary {
+            border: 0;
+            border-radius: 4px; /* Скругление кнопки */
+            color: #ffffff;
+            background: #176b95;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card product">
+        <h2>Настольная лампа</h2>
+        <p class="description">Светодиодная лампа с регулируемым наклоном для рабочего стола.</p>
+        <p class="price">1500 ₽</p>
+        <button class="btn btn-primary" type="button" onclick="this.textContent='Добавлено в корзину'">Купить</button>
+    </div>
+</body>
+</html>

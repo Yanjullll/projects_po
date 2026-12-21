@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ цен товаров</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <header>
+        <h1>Анализ цен товаров</h1>
+        <p>Данные интернет-магазина</p>
+    </header>
+    <aside aria-label="Инструменты анализа">
+        <h2>Показатели</h2>
+        <button data-url="/api/value/mean" data-kind="value">Средняя цена</button>
+        <button data-url="/api/value/median" data-kind="value">Медианная цена</button>
+        <button data-url="/api/total" data-kind="value">Количество записей</button>
+        <h2>Графики</h2>
+        <button data-url="/api/chart/histogram" data-kind="chart">Распределение цен</button>
+        <button data-url="/api/chart/categories" data-kind="chart">Цены по категориям</button>
+        <button id="clear" class="secondary">Очистить</button>
+    </aside>
+    <main>
+        <section id="result" aria-live="polite">
+            <h2>Результат анализа</h2>
+            <p>Выберите показатель или график в меню.</p>
+        </section>
+    </main>
+    <footer>Учебный проект · 67</footer>
+</body>
+</html>

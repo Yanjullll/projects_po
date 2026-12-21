@@ -1,0 +1,5 @@
+Полезные ресурсы
+Stepik — https://stepik.org
+GitHub — https://github.com
+MDN — https://developer.mozilla.org/ru/
+freeCodeCamp — https://www.freecodecamp.org

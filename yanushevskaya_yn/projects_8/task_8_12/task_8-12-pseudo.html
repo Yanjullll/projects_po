@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Псевдоклассы CSS</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; color: #243648; }
+        ol { max-width: 350px; }
+        li { padding: 8px; }
+        li:first-child { color: #165c92; font-weight: bold; }
+        li:last-child { color: #28834c; font-weight: bold; }
+        li:nth-child(3n) { background: #f3ead7; }
+        li:not(:first-child) { border-top: 1px solid #ddd; }
+        table { border-collapse: collapse; min-width: 300px; }
+        td, th { border: 1px solid #d1dce4; padding: 8px 16px; text-align: left; }
+        tr:nth-child(even) { background: #e2eef7; }
+        a { color: #175981; }
+        a[href$=".pdf"] { color: #c32323; }
+        a:hover { color: #e78213; }
+        input { padding: 8px; border: 1px solid #aaa; margin: 6px 0 16px; display: block; }
+        input:focus { outline: 2px solid #3178bc; }
+        input:required { border-left: 4px solid #d64545; }
+        button { padding: 10px 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Псевдоклассы CSS</h1>
+    <ol>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>Git</li>
+    </ol>
+    <table>
+        <thead><tr><th>Тема</th><th>Часы</th></tr></thead>
+        <tbody>
+            <tr><td>HTML</td><td>4</td></tr>
+            <tr><td>CSS</td><td>6</td></tr>
+            <tr><td>JavaScript</td><td>8</td></tr>
+            <tr><td>Python</td><td>12</td></tr>
+            <tr><td>SQL</td><td>10</td></tr>
+        </tbody>
+    </table>
+    <p>
+        <a href="about.html">О проекте</a> |
+        <a href="https://stepik.org">Курсы Stepik</a> |
+        <a href="document.pdf">Справочник PDF</a>
+    </p>
+    <form action="about.html" method="get">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; background: #f5f7fa; color: #263648; max-width: 760px; margin: 40px auto; padding: 0 18px; }
+h1 { color: #184e77; border-bottom: 2px solid #b7cde0; padding-bottom: 12px; }
+p { line-height: 1.6; margin-bottom: 16px; }
+a { color: #175981; font-weight: bold; }
+a:hover { color: #b73d3d; }
+.highlight { background: #dcebf7; padding: 14px; border-radius: 4px; }
