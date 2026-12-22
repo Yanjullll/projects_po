@@ -1,22 +1,24 @@
+# 1. Подключение к базе данных и выполнение SQL-запроса
 import psycopg2
+import pandas as pd
 
-connection = None
-cursor = None
 try:
-    connection = psycopg2.connect(host="localhost", port="5432", user="postgres",
-                                  password="example", database="testdb")
-    cursor = connection.cursor()
-    # Выполняем обновление
-    cursor.execute("UPDATE courses SET credits = 5 WHERE course_id = 1;")
-    # КРИТИЧЕСКИ ВАЖНО: фиксируем изменения в базе
-    connection.commit()
-    print("Данные успешно обновлены!")
+    # 2. Устанавливаем соединение с shop_db
+    connection = psycopg2.connect(
+        host="127.0.0.1",
+        port="5432",
+        user="postgres",
+        password="example",
+        database="shop_db"
+    )
+
+    # 3. Выполняем SQL-запросы и выводим таблицы со столбцами
+    for table in ("product", "price", "suppliers"):
+        print(f"\nТаблица {table}:")
+        df = pd.read_sql(f"SELECT * FROM {table};", connection)
+        print(df.to_string(index=False))
+
+    # 4. Закрываем соединение
+    connection.close()
 except Exception as error:
-    if connection:
-        connection.rollback()   # если что-то пошло не так, отменяем всё
     print(f"Ошибка: {error}")
-finally:
-    if cursor is not None:
-        cursor.close()
-    if connection is not None:
-        connection.close()
